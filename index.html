@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Model Evaluator</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: #f5f7fb;
+    color: #172033;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+body {
+    min-height: 100vh;
+}
+
+.app {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 28px 34px 60px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 24px;
+    padding: 30px 34px;
+    box-shadow:
+        0 8px 30px rgba(15, 23, 42, 0.04);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    background: #eef4ff;
+
+    font-size: 25px;
+}
+
+.brand-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 760px;
+}
+
+.connection {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 18px;
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+
+    color: #15803d;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.connection-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation {
+    display: flex;
+    gap: 8px;
+
+    margin: 22px 0;
+    padding: 7px;
+
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 16px;
+}
+
+.nav-button {
+    border: 0;
+    background: transparent;
+
+    color: #64748b;
+
+    padding: 11px 17px;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    transition: 0.18s ease;
+}
+
+.nav-button:hover {
+    background: #f1f5f9;
+    color: #172033;
+}
+
+.nav-button.active {
+    background: #172033;
+    color: #ffffff;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section-header {
+    margin: 28px 2px 18px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.section-description {
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =========================
+   METRICS
+========================= */
+
+.metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.metric {
+    background: #ffffff;
+
+    border: 1px solid #e5e9f0;
+    border-radius: 17px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.035);
+}
+
+.metric-label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.metric-value {
+    margin-top: 7px;
+
+    font-size: 27px;
+    font-weight: 800;
+
+    letter-spacing: -0.6px;
+}
+
+.metric-description {
+    margin-top: 5px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: #ffffff;
+
+    border: 1px solid #e5e9f0;
+    border-radius: 18px;
+
+    padding: 22px;
+    margin-top: 16px;
+
+    box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.035);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.card-description {
+    margin-top: 5px;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+
+/* =========================
+   MODEL LIST
+========================= */
+
+.model-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.model-row {
+    display: grid;
+
+    grid-template-columns:
+        42px 1fr auto;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px;
+
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+
+    background: #fafbfc;
+}
+
+.model-number {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+
+    background: #eef2f7;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: 750;
+
+    color: #475569;
+}
+
+.model-name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.model-id {
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.badge-free {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.badge-very-cheap {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.badge-cheap {
+    color: #9a3412;
+    background: #ffedd5;
+}
+
+.badge-mid {
+    color: #1e40af;
+    background: #dbeafe;
+}
+
+.badge-premium {
+    color: #7e22ce;
+    background: #f3e8ff;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 12px 14px;
+    margin-top: 16px;
+
+    border-radius: 11px;
+
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+
+    color: #166534;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+}
+
+
+/* =========================
+   SONGS
+========================= */
+
+.song-card {
+    background: #ffffff;
+
+    border: 1px solid #e5e9f0;
+    border-radius: 18px;
+
+    padding: 24px;
+    margin-top: 16px;
+}
+
+.song-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.song-name {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.song-id {
+    margin-top: 4px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+.song-text {
+    margin-top: 18px;
+
+    padding: 18px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e5eaf0;
+    border-radius: 13px;
+
+    color: #334155;
+
+    font-size: 13px;
+    line-height: 1.75;
+
+    white-space: pre-wrap;
+}
+
+.score-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin-top: 15px;
+}
+
+.score-item {
+    padding: 11px;
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.score-label {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.score-value {
+    margin-top: 4px;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.song-meta {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-top: 15px;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+/* =========================
+   WEATHER
+========================= */
+
+.weather-main {
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 1fr;
+
+    gap: 16px;
+}
+
+.weather-big {
+    min-height: 210px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e9f0;
+    border-radius: 20px;
+
+    padding: 28px;
+}
+
+.weather-location {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.weather-temperature {
+    margin-top: 8px;
+
+    font-size: 54px;
+    font-weight: 800;
+
+    letter-spacing: -2px;
+}
+
+.weather-condition {
+    margin-top: 4px;
+
+    color: #475569;
+
+    font-size: 14px;
+}
+
+.weather-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+
+/* =========================
+   WINNER
+========================= */
+
+.winner {
+    background: #ffffff;
+
+    border: 1px solid #dbe5f4;
+    border-radius: 20px;
+
+    padding: 26px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.winner-label {
+    color: #64748b;
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.winner-name {
+    margin-top: 7px;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.winner-score {
+    font-size: 40px;
+    font-weight: 850;
+
+    color: #2563eb;
+}
+
+
+/* =========================
+   COMPARISON
+========================= */
+
+.comparison {
+    margin-top: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e9f0;
+    border-radius: 18px;
+
+    overflow-x: auto;
+}
+
+.comparison table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.comparison th,
+.comparison td {
+    padding: 13px 15px;
+
+    border-bottom: 1px solid #edf1f5;
+
+    text-align: left;
+
+    font-size: 12px;
+}
+
+.comparison th {
+    background: #f8fafc;
+
+    color: #64748b;
+
+    font-weight: 700;
+}
+
+.comparison td {
+    color: #334155;
+}
+
+
+/* =========================
+   EMPTY
+========================= */
+
+.empty {
+    background: #ffffff;
+
+    border: 1px dashed #d7dee8;
+
+    border-radius: 18px;
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    color: #64748b;
+}
+
+.empty-title {
+    color: #334155;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.empty-text {
+    margin-top: 6px;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .metrics {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .weather-main {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .app {
+        padding: 18px;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation {
+        overflow-x: auto;
+    }
+
+    .nav-button {
+        white-space: nowrap;
+    }
+
+    .score-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .winner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .song-header {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🤖
+        </div>
+
+        <div>
+
+            <div class="brand-title">
+                Model Evaluator
+            </div>
+
+            <div class="subtitle">
+                Automated model discovery,
+                runtime qualification,
+                benchmarking and
+                comparative evaluation.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="connection">
+
+        <span class="connection-dot"></span>
+
+        OpenRouter API connected
+
+    </div>
+
+</header>
+
+
+<nav class="navigation">
+
+    <button
+        class="nav-button active"
+        data-section="pretesting"
+    >
+        🔎 Pre-testing
+    </button>
+
+    <button
+        class="nav-button"
+        data-section="benchmark"
+    >
+        ⚖️ Before Benchmark
+    </button>
+
+    <button
+        class="nav-button"
+        data-section="weather"
+    >
+        🌤 Weather
+    </button>
+
+    <button
+        class="nav-button"
+        data-section="songs"
+    >
+        🎵 Generated Songs
+    </button>
+
+    <button
+        class="nav-button"
+        data-section="comparison"
+    >
+        📊 Final Comparison
+    </button>
+
+</nav>
+
+
+<!-- =========================
+     PRE-TESTING
+========================= -->
+
+<section
+    id="pretesting"
+    class="section active"
+>
+
+    <div class="section-header">
+
+        <div class="section-title">
+            Pre-testing
+        </div>
+
+        <div class="section-description">
+            Model discovery and catalog-level filtering
+            before benchmark requests.
+        </div>
+
+    </div>
+
+
+    <div class="metrics">
+
+        <div class="metric">
+
+            <div class="metric-label">
+                OpenRouter catalog
+            </div>
+
+            <div class="metric-value">
+                {{ALL_MODELS}}
+            </div>
+
+            <div class="metric-description">
+                all models
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Technical
+            </div>
+
+            <div class="metric-value">
+                {{TECHNICAL_MODELS}}
+            </div>
+
+            <div class="metric-description">
+                text-generation candidates
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Eligible
+            </div>
+
+            <div class="metric-value">
+                {{ELIGIBLE_MODELS}}
+            </div>
+
+            <div class="metric-description">
+                passed catalog checks
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Selected
+            </div>
+
+            <div class="metric-value">
+                {{SHORTLIST}}
+            </div>
+
+            <div class="metric-description">
+                benchmark candidates
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            Selected benchmark models
+        </div>
+
+        <div class="card-description">
+            These models passed the catalog-level
+            filtering stage.
+        </div>
+
+        <div class="model-list">
+            {{MODEL_LIST}}
+        </div>
+
+    </div>
+
+
+    <div class="metrics">
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Estimated maximum
+            </div>
+
+            <div class="metric-value">
+                {{ESTIMATED_COST}}
+            </div>
+
+            <div class="metric-description">
+                maximum benchmark estimate
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Safety budget
+            </div>
+
+            <div class="metric-value">
+                $1.00
+            </div>
+
+            <div class="metric-description">
+                hard spending limit
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Remaining
+            </div>
+
+            <div class="metric-value">
+                {{REMAINING_BUDGET}}
+            </div>
+
+            <div class="metric-description">
+                available budget
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Status
+            </div>
+
+            <div class="metric-value">
+                {{BUDGET_STATUS}}
+            </div>
+
+            <div class="metric-description">
+                benchmark safety
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     BEFORE BENCHMARK
+========================= -->
+
+<section
+    id="benchmark"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <div class="section-title">
+            Before Benchmark
+        </div>
+
+        <div class="section-description">
+            Only models that successfully answer a
+            real runtime request are allowed into
+            the benchmark.
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            Runtime qualification
+        </div>
+
+        <div class="card-description">
+            Runtime qualification removes models that
+            are unavailable or cannot currently return
+            usable output.
+        </div>
+
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            {{QUALIFICATION_STATUS}}
+
+        </div>
+
+    </div>
+
+
+    <div class="metrics">
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Candidates
+            </div>
+
+            <div class="metric-value">
+                {{SHORTLIST}}
+            </div>
+
+            <div class="metric-description">
+                catalog-selected
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Runtime ready
+            </div>
+
+            <div class="metric-value">
+                {{QUALIFIED}}
+            </div>
+
+            <div class="metric-description">
+                passed real request
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Benchmark
+            </div>
+
+            <div class="metric-value">
+                {{BENCHMARK_STATUS}}
+            </div>
+
+            <div class="metric-description">
+                current state
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Results
+            </div>
+
+            <div class="metric-value">
+                {{SUCCESSFUL}}
+            </div>
+
+            <div class="metric-description">
+                successful generations
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            Models ready for benchmark
+        </div>
+
+        <div class="model-list">
+            {{QUALIFIED_MODELS}}
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WEATHER
+========================= -->
+
+<section
+    id="weather"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <div class="section-title">
+            Weather
+        </div>
+
+        <div class="section-description">
+            Current Lviv weather used as the benchmark context.
+        </div>
+
+    </div>
+
+
+    <div class="weather-main">
+
+        <div class="weather-big">
+
+            <div class="weather-location">
+                Lviv, Ukraine
+            </div>
+
+            <div class="weather-temperature">
+                {{TEMPERATURE}}°C
+            </div>
+
+            <div class="weather-condition">
+                {{WEATHER_CONDITION}}
+            </div>
+
+        </div>
+
+
+        <div class="weather-grid">
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Feels like
+                </div>
+
+                <div class="metric-value">
+                    {{FEELS_LIKE}}°
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Humidity
+                </div>
+
+                <div class="metric-value">
+                    {{HUMIDITY}}%
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Wind
+                </div>
+
+                <div class="metric-value">
+                    {{WIND}} km/h
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Precipitation
+                </div>
+
+                <div class="metric-value">
+                    {{PRECIPITATION}} mm
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GENERATED SONGS
+========================= -->
+
+<section
+    id="songs"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <div class="section-title">
+            Generated Songs
+        </div>
+
+        <div class="section-description">
+            Only successful benchmark generations
+            are displayed.
+        </div>
+
+    </div>
+
+
+    <div class="metrics">
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Successful models
+            </div>
+
+            <div class="metric-value">
+                {{SUCCESSFUL}}
+            </div>
+
+            <div class="metric-description">
+                usable generations
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-label">
+                Actual cost
+            </div>
+
+            <div class="metric-value">
+                {{ACTUAL_COST}}
+            </div>
+
+            <div class="metric-description">
+                successful API usage
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {{SONGS}}
+
+</section>
+
+
+<!-- =========================
+     FINAL COMPARISON
+========================= -->
+
+<section
+    id="comparison"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <div class="section-title">
+            Final Comparison
+        </div>
+
+        <div class="section-description">
+            Ranking based only on successful
+            benchmark generations.
+        </div>
+
+    </div>
+
+
+    {{WINNER}}
+
+
+    <div class="comparison">
+
+        {{COMPARISON_TABLE}}
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+<script>
+
+(function () {
+
+    const buttons =
+        document.querySelectorAll(
+            ".nav-button"
+        );
+
+    const sections =
+        document.querySelectorAll(
+            ".section"
+        );
+
+
+    function showSection(target) {
+
+        sections.forEach(
+            function(section) {
+
+                section.classList.toggle(
+                    "active",
+                    section.id === target
+                );
+
+            }
+        );
+
+
+        buttons.forEach(
+            function(button) {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.section === target
+                );
+
+            }
+        );
+
+    }
+
+
+    buttons.forEach(
+        function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    showSection(
+                        button.dataset.section
+                    );
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+
+                }
+            );
+
+        }
+    );
+
+
+    showSection(
+        "pretesting"
+    );
+
+})();
+
+</script>
+
+
+</body>
+</html>
